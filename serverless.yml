@@ -1,0 +1,28 @@
+org: gusdev
+app: foodiary
+
+service: foodiary-api
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-1
+  memorySize: 128
+  architecture: arm64
+
+package:
+  individually: true
+
+build:
+  esbuild:
+    minify: true
+    bundle: true
+    sourcemap: false
+
+functions:
+  hello:
+    handler: src/main/functions/hello.handler
+    events:
+      - httpApi:
+          path: /hello/{id}
+          method: post
