@@ -1,5 +1,7 @@
 import { APIGatewayProxyEventV2 } from 'aws-lambda';
 
+import { BadRequest } from '../../application/errors/BadRequest';
+
 export function parseLambdaBody(
   body: APIGatewayProxyEventV2['body'],
 ): Record<string, unknown> {
@@ -10,6 +12,6 @@ export function parseLambdaBody(
 
     return JSON.parse(body);
   } catch {
-    throw new Error('Malformed body.');
+    throw new BadRequest('Malformed body.');
   }
 }

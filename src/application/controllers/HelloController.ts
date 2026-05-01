@@ -1,13 +1,17 @@
-import { IController } from '../contracts/Controller';
+import { Controller } from '../contracts/Controller';
+import { HelloSchema, helloSchema } from '../schemas/helloSchema';
 
-export class HelloController implements IController {
-  async handle(request: IController.Request): Promise<IController.Response> {
+import { Schema } from '../../kernel/decorators/Schema';
+
+@Schema(helloSchema)
+export class HelloController extends Controller {
+  async handle(
+    request: Controller.Request<HelloSchema>,
+  ): Promise<Controller.Response> {
     return {
       statusCode: 200,
       body: {
-        body: request.body,
-        params: request.params,
-        queryParams: request.queryParams,
+        ...request.body,
       },
     };
   }
