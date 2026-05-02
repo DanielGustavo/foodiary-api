@@ -1,7 +1,7 @@
-import { Controller } from '../contracts/Controller';
-import { HelloSchema, helloSchema } from '../schemas/helloSchema';
+import { Controller } from '@application/contracts/Controller';
+import { HelloSchema, helloSchema } from '@application/schemas/helloSchema';
 
-import { Schema } from '../../kernel/decorators/Schema';
+import { Schema } from '@kernel/decorators/Schema';
 
 @Schema(helloSchema)
 export class HelloController extends Controller {

@@ -1,6 +1,6 @@
 import { APIGatewayProxyEventV2 } from 'aws-lambda';
 
-import { BadRequest } from '../../application/errors/BadRequest';
+import { BadRequest } from '@application/errors/BadRequest';
 
 export function parseLambdaBody(
   body: APIGatewayProxyEventV2['body'],

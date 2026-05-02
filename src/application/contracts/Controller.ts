@@ -1,6 +1,6 @@
 import z from 'zod';
 
-import { getSchema } from '../../kernel/decorators/Schema';
+import { getSchema } from '@kernel/decorators/Schema';
 
 export abstract class Controller {
   protected abstract handle(

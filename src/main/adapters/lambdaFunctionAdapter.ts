@@ -1,12 +1,12 @@
 import { APIGatewayProxyEventV2 } from 'aws-lambda';
 import { ZodError } from 'zod';
 
-import { parseLambdaBody } from '../utils/parseLambdaBody';
-import { lambdaErrorResponse } from '../utils/lambdaErrorResponse';
+import { parseLambdaBody } from '@main/utils/parseLambdaBody';
+import { lambdaErrorResponse } from '@main/utils/lambdaErrorResponse';
 
-import { Controller } from '../../application/contracts/Controller';
-import { HTTPError } from '../../application/errors/HTTPError';
-import { ErrorCode } from '../../application/errors/ErrorCode';
+import { Controller } from '@application/contracts/Controller';
+import { HTTPError } from '@application/errors/HTTPError';
+import { ErrorCode } from '@application/errors/ErrorCode';
 
 export function lambdaFunctionAdapater(controller: Controller) {
   return async (event: APIGatewayProxyEventV2) => {

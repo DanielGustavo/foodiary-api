@@ -18,7 +18,18 @@
     "forceConsistentCasingInFileNames": true,
     "noImplicitAny": false,
     "strictBindCallApply": false,
-    "noFallthroughCasesInSwitch": false
+    "noFallthroughCasesInSwitch": false,
+    "paths": {
+      "@application/*": [
+        "./src/application/*"
+      ],
+      "@main/*": [
+        "./src/main/*"
+      ],
+      "@kernel/*": [
+        "./src/kernel/*"
+      ]
+    }
   },
   "include": [
     "src/**/*",
