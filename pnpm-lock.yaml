@@ -24,6 +24,9 @@ importers:
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
+      esbuild-plugin-tsc:
+        specifier: ^0.6.0
+        version: 0.6.0(typescript@6.0.3)
       eslint:
         specifier: ^10.2.1
         version: 10.2.1
@@ -221,6 +224,11 @@ packages:
 
   deep-is@0.1.4:
     resolution: {integrity: sha512-oIPzksmTg4/MriiaYGO+okXDT7ztn/w3Eptv/+gSIdMdKsJo0u4CfYNFJPy+4SKMuCqGw2wxnA+URMg3t8a/bQ==}
+
+  esbuild-plugin-tsc@0.6.0:
+    resolution: {integrity: sha512-j26KTBbDSXOzG+8Wh/YgGg6SGCPH1i8JZT1sATT+ED0mHfGpqb1iOHOUvfZry5rRu3Ue0LE9rX1ImkHLawwlgA==}
+    peerDependencies:
+      typescript: ^4.0.0 || ^5.0.0 || ^6.0.0
 
   escape-string-regexp@4.0.0:
     resolution: {integrity: sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==}
@@ -441,6 +449,10 @@ packages:
   shebang-regex@3.0.0:
     resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
     engines: {node: '>=8'}
+
+  strip-comments@2.0.1:
+    resolution: {integrity: sha512-ZprKx+bBLXv067WTCALv8SSz5l2+XhpYCsVtSqlMnkAXMWDq+/ekVbl1ghqP9rUHTzv6sm/DwCOiYutU/yp1fw==}
+    engines: {node: '>=10'}
 
   synckit@0.11.12:
     resolution: {integrity: sha512-Bh7QjT8/SuKUIfObSXNHNSK6WHo6J1tHCqJsuaFDP7gP0fkzSfTxI8y85JrppZ0h8l0maIgc2tfuZQ6/t3GtnQ==}
@@ -682,6 +694,11 @@ snapshots:
 
   deep-is@0.1.4: {}
 
+  esbuild-plugin-tsc@0.6.0(typescript@6.0.3):
+    dependencies:
+      strip-comments: 2.0.1
+      typescript: 6.0.3
+
   escape-string-regexp@4.0.0: {}
 
   eslint-config-prettier@10.1.8(eslint@10.2.1):
@@ -878,6 +895,8 @@ snapshots:
       shebang-regex: 3.0.0
 
   shebang-regex@3.0.0: {}
+
+  strip-comments@2.0.1: {}
 
   synckit@0.11.12:
     dependencies:

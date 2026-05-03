@@ -15,9 +15,7 @@ package:
 
 build:
   esbuild:
-    minify: true
-    bundle: true
-    sourcemap: false
+    configFile: ./esbuild.config.mjs
 
 functions:
   hello:

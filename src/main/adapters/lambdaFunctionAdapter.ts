@@ -44,6 +44,7 @@ export function lambdaFunctionAdapater(controller: Controller) {
         return lambdaErrorResponse(error);
       }
 
+      console.log(error);
       return lambdaErrorResponse({
         statusCode: 500,
         code: ErrorCode.INTENAL_SERVER_ERROR,
