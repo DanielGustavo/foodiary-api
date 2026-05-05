@@ -21,50 +21,8 @@ build:
     configFile: ./esbuild.config.mjs
 
 functions:
-  hello:
-    handler: src/main/functions/hello.handler
-    events:
-      - httpApi:
-          path: /hello/{id}
-          method: post
-  signup:
-    handler: src/main/functions/auth/signUp.handler
-    events:
-      - httpApi:
-          path: /auth/signup
-          method: post
+  - ${file(./sls/functions/hello.yml)}
+  - ${file(./sls/functions/auth.yml)}
 
 resources:
-  Resources:
-    UserPool:
-      Type: AWS::Cognito::UserPool
-      Properties:
-        UserPoolName: ${self:service}-${self:provider.stage}-userPool
-        AccountRecoverySetting:
-          RecoveryMechanisms:
-            - Name: verified_email
-              Priority: 1
-        AdminCreateUserConfig:
-          AllowAdminCreateUserOnly: false
-        AutoVerifiedAttributes:
-          - email
-        DeletionProtection: ACTIVE
-        MfaConfiguration: OFF
-        Policies:
-          PasswordPolicy:
-            MinimumLength: 8
-            RequireLowercase: false
-            RequireNumbers: false
-            RequireSymbols: false
-            RequireUppercase: false
-        UserPoolTier: ESSENTIALS
-    UserPoolClient:
-      Type: AWS::Cognito::UserPoolClient
-      Properties:
-        ClientName: ${self:service}-${self:provider.stage}-userPoolClient
-        UserPoolId: !Ref UserPool
-        AccessTokenValidity: 12
-        ExplicitAuthFlows:
-          - ALLOW_USER_PASSWORD_AUTH
-        TokenValidityUnits:
-          AccessToken: hours
+  - ${file(./sls/resources/cognito.yml)}
