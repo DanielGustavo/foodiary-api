@@ -1,0 +1,9 @@
+import z from 'zod';
+
+const envSchema = z.object({
+  COGNITO_CLIENT_ID: z.string().min(1),
+});
+
+export const env = z.parse(envSchema, process.env);
+
+export type EnvSchema = z.infer<typeof envSchema>;
