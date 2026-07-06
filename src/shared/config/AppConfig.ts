@@ -9,12 +9,24 @@ export class AppConfig {
       userPoolClientId: env.COGNITO_CLIENT_ID,
     },
   };
+
+  readonly database: AppConfig.Database = {
+    dynamoDb: {
+      mainTableName: env.MAIN_TABLE_NAME,
+    },
+  };
 }
 
 export namespace AppConfig {
   export type Auth = {
     cognito: {
       userPoolClientId: EnvSchema['COGNITO_CLIENT_ID'];
+    };
+  };
+
+  export type Database = {
+    dynamoDb: {
+      mainTableName: EnvSchema['MAIN_TABLE_NAME'];
     };
   };
 }

@@ -1,22 +1,39 @@
+import { Account } from '@application/entities/Account';
+import { EmailAlreadyInUse } from '@application/errors/application/EmailAlreadyInUse';
+import { AccountRepository } from '@infra/database/dynamodb/repositories/AccountRepository';
 import { AuthGateway } from '@infra/gateways/AuthGateway';
 
 import { Injectable } from '@kernel/decorators/Injectable';
 
 @Injectable()
 export class SignUpUseCase {
-  constructor(private readonly authGateway: AuthGateway) {}
+  constructor(
+    private readonly authGateway: AuthGateway,
+    private readonly accountRepository: AccountRepository,
+  ) {}
 
   async execute({
     email,
     password,
   }: SignUpUseCase.Input): Promise<SignUpUseCase.Output> {
-    const { userId } = await this.authGateway.signUp({
+    const accountByEmail = await this.accountRepository.findByEmail(email);
+
+    if (!!accountByEmail) {
+      throw new EmailAlreadyInUse();
+    }
+
+    const { userId: externalId } = await this.authGateway.signUp({
       email,
       password,
     });
 
+    const newAccount = new Account({
+      email,
+      externalId,
+    });
+    await this.accountRepository.create(newAccount);
+
     return {
-      userId,
       token: 'token',
       refreshToken: 'refreshToken',
     };
@@ -30,7 +47,6 @@ export namespace SignUpUseCase {
   };
 
   export type Output = {
-    userId: string;
     token: string;
     refreshToken: string;
   };

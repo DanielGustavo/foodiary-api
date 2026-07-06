@@ -12,6 +12,19 @@ provider:
   stage: ${opt:stage, 'dev'}
   environment:
     COGNITO_CLIENT_ID: !Ref UserPoolClient
+    MAIN_TABLE_NAME: !Ref MainTable
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+            - dynamodb:Query
+            - dynamodb:GetItem
+            - dynamodb:UpdateItem
+          Resource:
+            - !GetAtt MainTable.Arn
+            - !Sub '${MainTable.Arn}/index/*'
 
 package:
   individually: true
@@ -26,3 +39,4 @@ functions:
 
 resources:
   - ${file(./sls/resources/cognito.yml)}
+  - ${file(./sls/resources/mainTable.yml)}

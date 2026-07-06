@@ -21,7 +21,7 @@ export class SignUpController extends Controller {
   ): Promise<Controller.Response> {
     const { account } = request.body;
 
-    const { userId, token, refreshToken } = await this.signUpUseCase.execute({
+    const { token, refreshToken } = await this.signUpUseCase.execute({
       email: account.email,
       password: account.password,
     });
@@ -29,7 +29,6 @@ export class SignUpController extends Controller {
     return {
       statusCode: 201,
       body: {
-        userId,
         token,
         refreshToken,
       },
