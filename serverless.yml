@@ -26,6 +26,10 @@ provider:
             - !GetAtt MainTable.Arn
             - !Sub '${MainTable.Arn}/index/*'
 
+custom:
+  cognito:
+    poolName: ${self:service}-${self:provider.stage}-userPool
+
 package:
   individually: true
 

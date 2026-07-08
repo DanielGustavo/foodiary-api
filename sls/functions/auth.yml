@@ -4,3 +4,10 @@ signup:
     - httpApi:
         path: /auth/signup
         method: post
+       
+preSignupTrigger:
+  handler: src/main/functions/auth/preSignupTrigger.handler
+  events:
+    - cognitoUserPool:
+        pool: ${self:custom.cognito.poolName}
+        trigger: PreSignUp

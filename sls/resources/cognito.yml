@@ -2,7 +2,7 @@ Resources:
   UserPool:
     Type: AWS::Cognito::UserPool
     Properties:
-      UserPoolName: ${self:service}-${self:provider.stage}-userPool
+      UserPoolName: ${self:custom.cognito.poolName}
       AccountRecoverySetting:
         RecoveryMechanisms:
           - Name: verified_email
