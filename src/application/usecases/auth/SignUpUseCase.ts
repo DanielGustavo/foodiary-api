@@ -33,9 +33,14 @@ export class SignUpUseCase {
     });
     await this.accountRepository.create(newAccount);
 
+    const { accessToken, refreshToken } = await this.authGateway.signIn({
+      email,
+      password,
+    });
+
     return {
-      token: 'token',
-      refreshToken: 'refreshToken',
+      accessToken,
+      refreshToken,
     };
   }
 }
@@ -47,7 +52,7 @@ export namespace SignUpUseCase {
   };
 
   export type Output = {
-    token: string;
+    accessToken: string;
     refreshToken: string;
   };
 }

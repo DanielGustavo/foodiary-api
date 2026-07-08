@@ -1,4 +1,7 @@
-import { SignUpCommand } from '@aws-sdk/client-cognito-identity-provider';
+import {
+  InitiateAuthCommand,
+  SignUpCommand,
+} from '@aws-sdk/client-cognito-identity-provider';
 
 import { cognitoClient } from '@infra/clients/cognitoClient';
 
@@ -27,6 +30,34 @@ export class AuthGateway {
 
     return { userId };
   }
+
+  async signIn({
+    email,
+    password,
+  }: AuthGateway.SignIn['Input']): Promise<AuthGateway.SignIn['Output']> {
+    const signInCommand = new InitiateAuthCommand({
+      AuthFlow: 'USER_PASSWORD_AUTH',
+      ClientId: this.appConfig.auth.cognito.userPoolClientId,
+      AuthParameters: {
+        USERNAME: email,
+        PASSWORD: password,
+      },
+    });
+
+    const { AuthenticationResult } = await cognitoClient.send(signInCommand);
+
+    if (
+      !AuthenticationResult?.AccessToken ||
+      !AuthenticationResult.RefreshToken
+    ) {
+      throw new Error(`Couldn't auth: ${email}`);
+    }
+
+    return {
+      accessToken: AuthenticationResult.AccessToken,
+      refreshToken: AuthenticationResult.RefreshToken,
+    };
+  }
 }
 
 export namespace AuthGateway {
@@ -38,6 +69,18 @@ export namespace AuthGateway {
 
     Output: {
       userId: string;
+    };
+  }
+
+  export interface SignIn {
+    Input: {
+      email: string;
+      password: string;
+    };
+
+    Output: {
+      accessToken: string;
+      refreshToken: string;
     };
   }
 }

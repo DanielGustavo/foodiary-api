@@ -11,3 +11,12 @@ preSignupTrigger:
     - cognitoUserPool:
         pool: ${self:custom.cognito.poolName}
         trigger: PreSignUp
+        existing: true
+        forceDeploy: true
+
+signin:
+  handler: src/main/functions/auth/signIn.handler
+  events:
+    - httpApi:
+        path: /auth/signin
+        method: post
