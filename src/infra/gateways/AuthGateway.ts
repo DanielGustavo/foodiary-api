@@ -1,4 +1,8 @@
+import { InvalidRefreshToken } from '@application/errors/application/InvalidRefreshToken';
 import {
+  ConfirmForgotPasswordCommand,
+  ForgotPasswordCommand,
+  GetTokensFromRefreshTokenCommand,
   InitiateAuthCommand,
   SignUpCommand,
 } from '@aws-sdk/client-cognito-identity-provider';
@@ -65,6 +69,72 @@ export class AuthGateway {
       refreshToken: AuthenticationResult.RefreshToken,
     };
   }
+
+  async refreshToken({
+    refreshToken,
+  }: AuthGateway.RefreshToken['Input']): Promise<
+    AuthGateway.RefreshToken['Output']
+  > {
+    try {
+      const command = new GetTokensFromRefreshTokenCommand({
+        ClientId: this.appConfig.auth.cognito.userPoolClientId,
+        RefreshToken: refreshToken,
+      });
+
+      const { AuthenticationResult, ...rest } =
+        await cognitoClient.send(command);
+
+      console.log(JSON.stringify({ ...rest, AuthenticationResult }, null, 2));
+
+      if (
+        !AuthenticationResult?.AccessToken ||
+        !AuthenticationResult.RefreshToken
+      ) {
+        throw new InvalidRefreshToken();
+      }
+
+      return {
+        accessToken: AuthenticationResult.AccessToken,
+        refreshToken: AuthenticationResult.RefreshToken,
+      };
+    } catch {
+      throw new InvalidRefreshToken();
+    }
+  }
+
+  async forgotPassword({
+    email,
+  }: AuthGateway.ForgotPassword['Input']): Promise<
+    AuthGateway.ForgotPassword['Output']
+  > {
+    try {
+      const command = new ForgotPasswordCommand({
+        ClientId: this.appConfig.auth.cognito.userPoolClientId,
+        Username: email,
+      });
+
+      await cognitoClient.send(command);
+    } catch (e) {
+      console.log(e);
+    }
+  }
+
+  async confirmForgotPassword({
+    email,
+    confirmationCode,
+    newPassword,
+  }: AuthGateway.ConfirmForgotPassword['Input']): Promise<
+    AuthGateway.ConfirmForgotPassword['Output']
+  > {
+    const command = new ConfirmForgotPasswordCommand({
+      ClientId: this.appConfig.auth.cognito.userPoolClientId,
+      ConfirmationCode: confirmationCode,
+      Username: email,
+      Password: newPassword,
+    });
+
+    await cognitoClient.send(command);
+  }
 }
 
 export namespace AuthGateway {
@@ -90,5 +160,34 @@ export namespace AuthGateway {
       accessToken: string;
       refreshToken: string;
     };
+  }
+
+  export interface RefreshToken {
+    Input: {
+      refreshToken: string;
+    };
+
+    Output: {
+      accessToken: string;
+      refreshToken: string;
+    };
+  }
+
+  export interface ForgotPassword {
+    Input: {
+      email: string;
+    };
+
+    Output: void;
+  }
+
+  export interface ConfirmForgotPassword {
+    Input: {
+      email: string;
+      confirmationCode: string;
+      newPassword: string;
+    };
+
+    Output: void;
   }
 }

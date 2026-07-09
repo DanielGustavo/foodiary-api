@@ -11,6 +11,8 @@ Resources:
         AllowAdminCreateUserOnly: false
       AutoVerifiedAttributes:
         - email
+      UsernameAttributes:
+        - email
       DeletionProtection: ACTIVE
       MfaConfiguration: OFF
       Policies:
@@ -32,6 +34,7 @@ Resources:
 
   PreTokenGenerationLambdaInvokePermission:
     Type: AWS::Lambda::Permission
+    DependsOn: PreTokenGenerationTriggerLambdaFunction
     Properties:
       FunctionName: arn:aws:lambda:${aws:region}:${aws:accountId}:function:${self:service}-${self:provider.stage}-preTokenGenerationTrigger
       Action: "lambda:InvokeFunction"
