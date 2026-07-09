@@ -1,7 +1,7 @@
 org: gusdev
 app: foodiary
 
-service: foodiary-api
+service: foodiary
 
 provider:
   name: aws
@@ -25,6 +25,14 @@ provider:
           Resource:
             - !GetAtt MainTable.Arn
             - !Sub '${MainTable.Arn}/index/*'
+  httpApi:
+    authorizers:
+      CognitoAuthorizer:
+        type: jwt
+        identitySource: $request.header.Authorization
+        issuerUrl: !GetAtt UserPool.ProviderURL
+        audience:
+          - !Ref UserPoolClient
 
 custom:
   cognito:

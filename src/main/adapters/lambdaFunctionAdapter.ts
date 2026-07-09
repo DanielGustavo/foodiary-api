@@ -1,4 +1,7 @@
-import { APIGatewayProxyEventV2 } from 'aws-lambda';
+import {
+  APIGatewayProxyEventV2,
+  APIGatewayProxyEventV2WithJWTAuthorizer,
+} from 'aws-lambda';
 import { ZodError } from 'zod';
 
 import { parseLambdaBody } from '@main/utils/parseLambdaBody';
@@ -8,17 +11,28 @@ import { Controller } from '@application/contracts/Controller';
 import { HTTPError } from '@application/errors/HTTPError';
 import { ErrorCode } from '@application/errors/ErrorCode';
 
+type Event = APIGatewayProxyEventV2 | APIGatewayProxyEventV2WithJWTAuthorizer;
+
 export function lambdaFunctionAdapater(controller: Controller) {
-  return async (event: APIGatewayProxyEventV2) => {
+  return async (event: Event) => {
     try {
       const params = event.pathParameters ?? {};
       const queryParams = event.queryStringParameters ?? {};
       const body = parseLambdaBody(event.body);
 
+      let accountId: string | undefined;
+
+      if ('authorizer' in event.requestContext) {
+        const jwtClaims = event.requestContext.authorizer.jwt.claims;
+
+        accountId = jwtClaims['internalId'] as string;
+      }
+
       const response = await controller.execute({
         params,
         queryParams,
         body,
+        accountId,
       });
 
       if (response.body) {

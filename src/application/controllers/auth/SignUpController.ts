@@ -17,7 +17,7 @@ export class SignUpController extends Controller {
   }
 
   protected async handle(
-    request: Controller.Request<SignUpSchema>,
+    request: Controller.Request<'public', SignUpSchema>,
   ): Promise<Controller.Response> {
     const { account } = request.body;
 

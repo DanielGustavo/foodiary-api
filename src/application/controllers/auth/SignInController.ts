@@ -17,7 +17,7 @@ export class SignInController extends Controller {
   }
 
   protected async handle(
-    request: Controller.Request<SignInSchema>,
+    request: Controller.Request<'public', SignInSchema>,
   ): Promise<Controller.Response> {
     const { email, password } = request.body;
 

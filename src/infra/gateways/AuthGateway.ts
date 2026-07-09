@@ -15,11 +15,18 @@ export class AuthGateway {
   async signUp({
     email,
     password,
+    internalId,
   }: AuthGateway.SignUp['Input']): Promise<AuthGateway.SignUp['Output']> {
     const signUpCommand = new SignUpCommand({
       ClientId: this.appConfig.auth.cognito.userPoolClientId,
       Username: email,
       Password: password,
+      UserAttributes: [
+        {
+          Name: 'custom:internalId',
+          Value: internalId,
+        },
+      ],
     });
 
     const { UserSub: userId } = await cognitoClient.send(signUpCommand);
@@ -65,6 +72,7 @@ export namespace AuthGateway {
     Input: {
       email: string;
       password: string;
+      internalId: string;
     };
 
     Output: {

@@ -21,6 +21,22 @@ Resources:
           RequireSymbols: false
           RequireUppercase: false
       UserPoolTier: ESSENTIALS
+      Schema:
+        - Name: internalId
+          Mutable: false
+          AttributeDataType: String
+      LambdaConfig:
+        PreTokenGenerationConfig:
+          LambdaArn: arn:aws:lambda:${aws:region}:${aws:accountId}:function:${self:service}-${self:provider.stage}-preTokenGenerationTrigger
+          LambdaVersion: V2_0
+
+  PreTokenGenerationLambdaInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: arn:aws:lambda:${aws:region}:${aws:accountId}:function:${self:service}-${self:provider.stage}-preTokenGenerationTrigger
+      Action: "lambda:InvokeFunction"
+      Principal: "cognito-idp.amazonaws.com"
+       
   UserPoolClient:
     Type: AWS::Cognito::UserPoolClient
     Properties:

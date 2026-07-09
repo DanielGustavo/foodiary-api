@@ -22,15 +22,17 @@ export class SignUpUseCase {
       throw new EmailAlreadyInUse();
     }
 
+    const newAccount = new Account({
+      email,
+    });
+
     const { userId: externalId } = await this.authGateway.signUp({
       email,
       password,
+      internalId: newAccount.id,
     });
 
-    const newAccount = new Account({
-      email,
-      externalId,
-    });
+    newAccount.externalId = externalId;
     await this.accountRepository.create(newAccount);
 
     const { accessToken, refreshToken } = await this.authGateway.signIn({

@@ -13,7 +13,7 @@ export class HelloController extends Controller {
   }
 
   async handle(
-    request: Controller.Request<HelloSchema>,
+    request: Controller.Request<'private', HelloSchema>,
   ): Promise<Controller.Response> {
     const { body } = request;
 
@@ -25,7 +25,7 @@ export class HelloController extends Controller {
     return {
       statusCode: 200,
       body: {
-        token,
+        token: request.accountId,
       },
     };
   }
