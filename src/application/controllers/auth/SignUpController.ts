@@ -19,11 +19,11 @@ export class SignUpController extends Controller {
   protected async handle(
     request: Controller.Request<'public', SignUpSchema>,
   ): Promise<Controller.Response> {
-    const { account } = request.body;
+    const { account, profile } = request.body;
 
     const { accessToken, refreshToken } = await this.signUpUseCase.execute({
-      email: account.email,
-      password: account.password,
+      account,
+      profile,
     });
 
     return {

@@ -1,5 +1,9 @@
 import { Account } from '@application/entities/Account';
-import { PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import {
+  PutCommand,
+  PutCommandInput,
+  QueryCommand,
+} from '@aws-sdk/lib-dynamodb';
 
 import { Injectable } from '@kernel/decorators/Injectable';
 
@@ -37,14 +41,18 @@ export class AccountRepository {
     return AccountItem.toEntity(account);
   }
 
-  async create(account: Account): Promise<void> {
+  createPutCommandInput(account: Account): PutCommandInput {
     const accountItem = AccountItem.fromEntity(account);
 
-    const command = new PutCommand({
+    return {
       TableName: this.config.database.dynamoDb.mainTableName,
       Item: accountItem.toItem(),
-    });
+    };
+  }
 
-    await dynamoDbClient.send(command);
+  async create(account: Account): Promise<void> {
+    await dynamoDbClient.send(
+      new PutCommand(this.createPutCommandInput(account)),
+    );
   }
 }

@@ -6,7 +6,7 @@ signup:
         method: post
        
 preSignupTrigger:
-  handler: src/main/functions/auth/preSignupTrigger.handler
+  handler: src/main/functions/auth/cognito/preSignupTrigger.handler
   events:
     - cognitoUserPool:
         pool: ${self:custom.cognito.poolName}
@@ -15,7 +15,7 @@ preSignupTrigger:
         forceDeploy: true
 
 preTokenGenerationTrigger:
-  handler: src/main/functions/auth/preTokenGenerationTrigger.handler
+  handler: src/main/functions/auth/cognito/preTokenGenerationTrigger.handler
    
 signin:
   handler: src/main/functions/auth/signIn.handler

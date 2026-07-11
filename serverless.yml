@@ -10,21 +10,9 @@ provider:
   memorySize: 128
   architecture: arm64
   stage: ${opt:stage, 'dev'}
-  environment:
-    COGNITO_CLIENT_ID: !Ref UserPoolClient
-    MAIN_TABLE_NAME: !Ref MainTable
+  environment: ${file(./sls/config/env.yml)}
   iam:
-    role:
-      statements:
-        - Effect: Allow
-          Action:
-            - dynamodb:PutItem
-            - dynamodb:Query
-            - dynamodb:GetItem
-            - dynamodb:UpdateItem
-          Resource:
-            - !GetAtt MainTable.Arn
-            - !Sub '${MainTable.Arn}/index/*'
+    role: ${file(./sls/config/role.yml)}
   httpApi:
     authorizers:
       CognitoAuthorizer:

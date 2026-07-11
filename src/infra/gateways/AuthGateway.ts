@@ -1,5 +1,6 @@
 import { InvalidRefreshToken } from '@application/errors/application/InvalidRefreshToken';
 import {
+  AdminDeleteUserCommand,
   ConfirmForgotPasswordCommand,
   ForgotPasswordCommand,
   GetTokensFromRefreshTokenCommand,
@@ -84,8 +85,6 @@ export class AuthGateway {
       const { AuthenticationResult, ...rest } =
         await cognitoClient.send(command);
 
-      console.log(JSON.stringify({ ...rest, AuthenticationResult }, null, 2));
-
       if (
         !AuthenticationResult?.AccessToken ||
         !AuthenticationResult.RefreshToken
@@ -131,6 +130,19 @@ export class AuthGateway {
       ConfirmationCode: confirmationCode,
       Username: email,
       Password: newPassword,
+    });
+
+    await cognitoClient.send(command);
+  }
+
+  async deleteUser({
+    externalId,
+  }: AuthGateway.DeleteUser['Input']): Promise<
+    AuthGateway.DeleteUser['Output']
+  > {
+    const command = new AdminDeleteUserCommand({
+      Username: externalId,
+      UserPoolId: this.appConfig.auth.cognito.userPoolId,
     });
 
     await cognitoClient.send(command);
@@ -186,6 +198,14 @@ export namespace AuthGateway {
       email: string;
       confirmationCode: string;
       newPassword: string;
+    };
+
+    Output: void;
+  }
+
+  export interface DeleteUser {
+    Input: {
+      externalId: string;
     };
 
     Output: void;

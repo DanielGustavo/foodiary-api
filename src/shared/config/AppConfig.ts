@@ -7,6 +7,7 @@ export class AppConfig {
   readonly auth: AppConfig.Auth = {
     cognito: {
       userPoolClientId: env.COGNITO_CLIENT_ID,
+      userPoolId: env.COGNITO_POOL_ID,
     },
   };
 
@@ -21,6 +22,7 @@ export namespace AppConfig {
   export type Auth = {
     cognito: {
       userPoolClientId: EnvSchema['COGNITO_CLIENT_ID'];
+      userPoolId: EnvSchema['COGNITO_POOL_ID'];
     };
   };
 
