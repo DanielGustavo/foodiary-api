@@ -1,0 +1,8 @@
+me:
+  handler: src/main/functions/accounts/getMe.handler
+  events:
+    - httpApi:
+        path: /me
+        method: get
+        authorizer:
+          name: CognitoAuthorizer

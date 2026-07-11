@@ -34,7 +34,7 @@ build:
     configFile: ./esbuild.config.mjs
 
 functions:
-  - ${file(./sls/functions/hello.yml)}
+  - ${file(./sls/functions/accounts.yml)}
   - ${file(./sls/functions/auth.yml)}
 
 resources:
