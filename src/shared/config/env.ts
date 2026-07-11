@@ -5,6 +5,8 @@ const envSchema = z.object({
   COGNITO_POOL_ID: z.string().min(1),
 
   MAIN_TABLE_NAME: z.string().min(1),
+
+  MEALS_BUCKET: z.string().min(1),
 });
 
 export const env = z.parse(envSchema, process.env);

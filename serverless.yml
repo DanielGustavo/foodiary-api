@@ -36,7 +36,9 @@ build:
 functions:
   - ${file(./sls/functions/accounts.yml)}
   - ${file(./sls/functions/auth.yml)}
+  - ${file(./sls/functions/meals.yml)}
 
 resources:
   - ${file(./sls/resources/cognito.yml)}
   - ${file(./sls/resources/mainTable.yml)}
+  - ${file(./sls/resources/mealsBucket.yml)}

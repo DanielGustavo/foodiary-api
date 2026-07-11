@@ -16,6 +16,12 @@ export class AppConfig {
       mainTableName: env.MAIN_TABLE_NAME,
     },
   };
+
+  readonly storage: AppConfig.Storage = {
+    s3: {
+      mealsBucket: env.MEALS_BUCKET,
+    },
+  };
 }
 
 export namespace AppConfig {
@@ -29,6 +35,12 @@ export namespace AppConfig {
   export type Database = {
     dynamoDb: {
       mainTableName: EnvSchema['MAIN_TABLE_NAME'];
+    };
+  };
+
+  export type Storage = {
+    s3: {
+      mealsBucket: EnvSchema['MEALS_BUCKET'];
     };
   };
 }
