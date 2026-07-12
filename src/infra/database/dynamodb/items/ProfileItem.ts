@@ -54,6 +54,7 @@ export namespace ProfileItem {
 
   export type Attributes = {
     accountId: string;
+    name: string;
     gender: Profile.Gender;
     birthDate: string;
     height: number;

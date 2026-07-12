@@ -33,6 +33,7 @@ export namespace GetMeUsecase {
   };
 
   export type ProfileItemType = {
+    name: string;
     gender: Profile.Gender;
     birthDate: string;
     height: number;

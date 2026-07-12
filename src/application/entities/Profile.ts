@@ -1,6 +1,8 @@
 export class Profile {
   readonly accountId: string;
 
+  public name: string;
+
   public gender: Profile.Gender;
 
   public birthDate: Date;
@@ -9,14 +11,15 @@ export class Profile {
 
   public weight: number;
 
-  public activityLevel: Profile.ActivityLevel;
+  readonly activityLevel: Profile.ActivityLevel;
 
-  public goal: Profile.Goal;
+  readonly goal: Profile.Goal;
 
   readonly createdAt: Date;
 
   constructor(params: Profile.Params) {
     this.accountId = params.accountId;
+    this.name = params.name;
     this.gender = params.gender;
     this.birthDate = params.birthDate;
     this.height = params.height;
@@ -30,6 +33,7 @@ export class Profile {
 export namespace Profile {
   export type Params = {
     accountId: string;
+    name: string;
     gender: Gender;
     birthDate: Date;
     height: number;

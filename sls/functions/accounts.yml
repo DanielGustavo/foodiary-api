@@ -6,3 +6,21 @@ me:
         method: get
         authorizer:
           name: CognitoAuthorizer
+         
+updateProfile:
+  handler: src/main/functions/accounts/updateProfile.handler
+  events:
+    - httpApi:
+        path: /profiles
+        method: put
+        authorizer:
+          name: CognitoAuthorizer
+         
+updateGoal:
+  handler: src/main/functions/accounts/updateGoal.handler
+  events:
+    - httpApi:
+        path: /goals
+        method: put
+        authorizer:
+          name: CognitoAuthorizer

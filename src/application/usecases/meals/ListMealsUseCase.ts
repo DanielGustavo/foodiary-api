@@ -1,5 +1,5 @@
 import { Meal } from '@application/entities/Meal';
-import { ListMealsByDayQuery } from '@application/queries/ListMealsByDayAndAccountQuery';
+import { ListMealsByDayQuery } from '@application/queries/ListMealsByDayQuery';
 import { Injectable } from '@kernel/decorators/Injectable';
 
 @Injectable()

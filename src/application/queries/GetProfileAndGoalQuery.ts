@@ -21,6 +21,7 @@ export class GetProfileAndGoalQuery {
       ExpressionAttributeNames: {
         '#PK': 'PK',
         '#SK': 'SK',
+        '#name': 'name',
         '#gender': 'gender',
         '#birthDate': 'birthDate',
         '#height': 'height',
@@ -37,7 +38,7 @@ export class GetProfileAndGoalQuery {
       },
       Limit: 2,
       ProjectionExpression:
-        '#PK, #SK, #gender, #birthDate, #height, #weight, #calories, #carbohydrates, #fats, #proteins, #type',
+        '#PK, #SK, #name, #gender, #birthDate, #height, #weight, #calories, #carbohydrates, #fats, #proteins, #type',
     });
 
     const { Items = [] } = await dynamoDbClient.send(command);
@@ -56,6 +57,7 @@ export class GetProfileAndGoalQuery {
 
     return {
       profile: {
+        name: profile.name,
         birthDate: profile.birthDate,
         gender: profile.gender,
         height: profile.height,
@@ -82,6 +84,7 @@ export namespace GetProfileAndGoalQuery {
   };
 
   export type ProfileItemType = {
+    name: string;
     gender: Profile.Gender;
     birthDate: string;
     height: number;
