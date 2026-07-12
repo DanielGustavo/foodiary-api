@@ -80,9 +80,9 @@ export namespace MealItem {
     status: Meal.Status;
     inputType: Meal.InputType;
     inputFileKey: string;
-    name?: string;
-    icon?: string;
-    foods?: Meal.Food[];
+    name: string;
+    icon: string;
+    foods: Meal.Food[];
     createdAt: string;
   };
 

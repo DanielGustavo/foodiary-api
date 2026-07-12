@@ -11,11 +11,11 @@ export class Meal {
 
   public inputFileKey: string;
 
-  public name?: string;
+  public name: string;
 
-  public icon?: string;
+  public icon: string;
 
-  public foods?: Meal.Food[];
+  public foods: Meal.Food[];
 
   readonly createdAt: Date;
 
@@ -25,9 +25,9 @@ export class Meal {
     this.status = params.status;
     this.inputType = params.inputType;
     this.inputFileKey = params.inputFileKey;
-    this.name = params.name;
-    this.icon = params.icon;
-    this.foods = params.foods;
+    this.name = params.name ?? '';
+    this.icon = params.icon ?? '';
+    this.foods = params.foods ?? [];
     this.createdAt = params.createdAt ?? new Date();
   }
 }

@@ -1,4 +1,5 @@
 import { Meal } from '@application/entities/Meal';
+import { HeadObjectCommand } from '@aws-sdk/client-s3';
 import { createPresignedPost } from '@aws-sdk/s3-presigned-post';
 import { s3Client } from '@infra/clients/s3Client';
 import { Injectable } from '@kernel/decorators/Injectable';
@@ -63,6 +64,30 @@ export class MealsBucketGateway {
   }: MealsBucketGateway.GenerateFileUrl['Input']): MealsBucketGateway.GenerateFileUrl['Output'] {
     return `https://${this.appConfig.cdns.mealsCDN}/${fileKey}`;
   }
+
+  async getMetadata({
+    fileKey,
+  }: MealsBucketGateway.GetMetadata['Input']): Promise<
+    MealsBucketGateway.GetMetadata['Output']
+  > {
+    const command = new HeadObjectCommand({
+      Bucket: this.appConfig.storage.s3.mealsBucket,
+      Key: fileKey,
+    });
+
+    const { Metadata = {} } = await s3Client.send(command);
+    const accountId = Metadata['account-id'];
+    const mealId = Metadata['meal-id'];
+
+    if (!accountId || !mealId) {
+      throw new Error(`[getMetadata] couldn't get metadata from ${fileKey}`);
+    }
+
+    return {
+      accountId,
+      mealId,
+    };
+  }
 }
 
 export namespace MealsBucketGateway {
@@ -97,5 +122,16 @@ export namespace MealsBucketGateway {
     };
 
     Output: string;
+  };
+
+  export type GetMetadata = {
+    Input: {
+      fileKey: string;
+    };
+
+    Output: {
+      accountId: string;
+      mealId: string;
+    };
   };
 }

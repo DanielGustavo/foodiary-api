@@ -1,5 +1,10 @@
 import { Meal } from '@application/entities/Meal';
-import { PutCommand, PutCommandInput, GetCommand } from '@aws-sdk/lib-dynamodb';
+import {
+  PutCommand,
+  PutCommandInput,
+  GetCommand,
+  UpdateCommand,
+} from '@aws-sdk/lib-dynamodb';
 
 import { Injectable } from '@kernel/decorators/Injectable';
 
@@ -43,6 +48,35 @@ export class MealRepository {
     }
 
     return MealItem.toEntity(mealItem as MealItem.ItemType);
+  }
+
+  async save(meal: Meal): Promise<void> {
+    const mealItem = MealItem.fromEntity(meal).toItem();
+
+    const command = new UpdateCommand({
+      TableName: this.config.database.dynamoDb.mainTableName,
+      Key: {
+        PK: mealItem.PK,
+        SK: mealItem.SK,
+      },
+      ReturnValues: 'NONE',
+      UpdateExpression:
+        'SET #status = :status, #name = :name, #icon = :icon, #foods = :foods',
+      ExpressionAttributeNames: {
+        '#status': 'status',
+        '#name': 'name',
+        '#icon': 'icon',
+        '#foods': 'foods',
+      },
+      ExpressionAttributeValues: {
+        ':status': mealItem.status,
+        ':name': mealItem.name,
+        ':icon': mealItem.icon,
+        ':foods': mealItem.foods,
+      },
+    });
+
+    await dynamoDbClient.send(command);
   }
 }
 
