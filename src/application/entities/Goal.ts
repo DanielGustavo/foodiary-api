@@ -1,3 +1,5 @@
+import KSUID from 'ksuid';
+
 export class Goal {
   readonly id: string;
 
@@ -14,7 +16,7 @@ export class Goal {
   readonly createdAt: Date;
 
   constructor(params: Goal.Params) {
-    this.id = params.id ?? crypto.randomUUID();
+    this.id = params.id ?? KSUID.randomSync().string;
     this.accountId = params.accountId;
     this.calories = params.calories;
     this.carbohydrates = params.carbohydrates;

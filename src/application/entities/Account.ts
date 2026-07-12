@@ -1,3 +1,5 @@
+import KSUID from 'ksuid';
+
 export class Account {
   readonly id: string;
 
@@ -8,7 +10,7 @@ export class Account {
   readonly createdAt: Date;
 
   constructor(params: Account.Params) {
-    this.id = params.id || crypto.randomUUID();
+    this.id = params.id || KSUID.randomSync().string;
     this.email = params.email;
     this.externalId = params.externalId;
     this.createdAt = params.createdAt ?? new Date();

@@ -7,8 +7,8 @@ export class MealItem {
 
   public constructor(public readonly attrs: MealItem.Attributes) {
     this.keys = {
-      PK: MealItem.getPK(attrs.accountId),
-      SK: MealItem.getSK(attrs.accountId),
+      PK: MealItem.getPK({ accountId: attrs.accountId, mealId: attrs.id }),
+      SK: MealItem.getSK(attrs.id),
       GSI1PK: MealItem.getGSI1PK({
         accountId: attrs.accountId,
         date: attrs.createdAt ? new Date(attrs.createdAt) : new Date(),
@@ -39,8 +39,11 @@ export class MealItem {
     });
   }
 
-  static getPK(mealId: string): MealItem.Keys['PK'] {
-    return `MEAL#${mealId}`;
+  static getPK({
+    mealId,
+    accountId,
+  }: MealItem.getPKInput): MealItem.Keys['PK'] {
+    return `ACCOUNT#${accountId}#MEAL#${mealId}`;
   }
 
   static getSK(mealId: string): MealItem.Keys['SK'] {
@@ -65,7 +68,7 @@ export class MealItem {
 
 export namespace MealItem {
   export type Keys = {
-    PK: `MEAL#${string}`;
+    PK: `ACCOUNT#${string}#MEAL#${string}`;
     SK: `MEAL#${string}`;
     GSI1PK: `ACCOUNT#${string}#MEAL#${string}-${string}-${string}`;
     GSI1SK: `MEAL#${string}`;
@@ -80,11 +83,16 @@ export namespace MealItem {
     name?: string;
     icon?: string;
     foods?: Meal.Food[];
-    createdAt?: string;
+    createdAt: string;
   };
 
   export type getGSI1PKInput = {
     date: Date;
+    accountId: string;
+  };
+
+  export type getPKInput = {
+    mealId: string;
     accountId: string;
   };
 

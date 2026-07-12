@@ -1,3 +1,5 @@
+import KSUID from 'ksuid';
+
 export class Meal {
   readonly id: string;
 
@@ -18,7 +20,7 @@ export class Meal {
   readonly createdAt: Date;
 
   constructor(params: Meal.Params) {
-    this.id = params.id ?? crypto.randomUUID();
+    this.id = params.id ?? KSUID.randomSync().string;
     this.accountId = params.accountId;
     this.status = params.status;
     this.inputType = params.inputType;

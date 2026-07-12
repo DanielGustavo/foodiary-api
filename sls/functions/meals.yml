@@ -7,3 +7,21 @@ createMeal:
         authorizer:
           - CognitoAuthorizer
        
+getMeal:
+  handler: src/main/functions/meals/getMeal.handler
+  events:
+    - httpApi:
+        path: /meals/{mealId}
+        method: get
+        authorizer:
+          - CognitoAuthorizer
+       
+listMealsByDay:
+  handler: src/main/functions/meals/listMealsByDay.handler
+  events:
+    - httpApi:
+        path: /meals
+        method: get
+        authorizer:
+          - CognitoAuthorizer
+       

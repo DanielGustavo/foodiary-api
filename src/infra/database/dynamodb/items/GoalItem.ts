@@ -57,7 +57,7 @@ export namespace GoalItem {
     carbohydrates: number;
     fats: number;
     proteins: number;
-    createdAt?: string;
+    createdAt: string;
   };
 
   export type ItemType = Keys &

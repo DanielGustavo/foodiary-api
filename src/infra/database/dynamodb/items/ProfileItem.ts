@@ -60,7 +60,7 @@ export namespace ProfileItem {
     weight: number;
     activityLevel: Profile.ActivityLevel;
     goal: Profile.Goal;
-    createdAt?: string;
+    createdAt: string;
   };
 
   export type ItemType = Keys &
