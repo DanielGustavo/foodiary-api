@@ -1,11 +1,15 @@
 import { Meal } from '@application/entities/Meal';
 import { ResourceNotFound } from '@application/errors/application/ResourceNotFound';
 import { MealRepository } from '@infra/database/dynamodb/repositories/MealRepository';
+import { MealsBucketGateway } from '@infra/gateways/MealsBucketGateway';
 import { Injectable } from '@kernel/decorators/Injectable';
 
 @Injectable()
 export class GetMealUseCase {
-  constructor(private readonly mealRepository: MealRepository) {}
+  constructor(
+    private readonly mealRepository: MealRepository,
+    private readonly mealsBucketGateway: MealsBucketGateway,
+  ) {}
 
   async execute({
     mealId,
@@ -20,10 +24,14 @@ export class GetMealUseCase {
       throw new ResourceNotFound('Meal not found');
     }
 
+    const inputFileUrl = this.mealsBucketGateway.getFileUrl({
+      fileKey: meal.inputFileKey,
+    });
+
     return {
       meal: {
         id: meal.id,
-        inputFileKey: meal.inputFileKey,
+        inputFileUrl,
         inputType: meal.inputType,
         status: meal.status,
         createdAt: meal.createdAt,
@@ -46,7 +54,7 @@ export namespace GetMealUseCase {
       id: string;
       status: Meal.Status;
       inputType: Meal.InputType;
-      inputFileKey: string;
+      inputFileUrl: string;
       name?: string;
       icon?: string;
       foods?: Meal.Food[];

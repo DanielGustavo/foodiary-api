@@ -2,12 +2,16 @@ import { Meal } from '@application/entities/Meal';
 import { QueryCommand } from '@aws-sdk/lib-dynamodb';
 import { dynamoDbClient } from '@infra/clients/dynamoDbClient';
 import { MealItem } from '@infra/database/dynamodb/items/MealItem';
+import { MealsBucketGateway } from '@infra/gateways/MealsBucketGateway';
 import { Injectable } from '@kernel/decorators/Injectable';
 import { AppConfig } from '@shared/config/AppConfig';
 
 @Injectable()
 export class ListMealsByDayQuery {
-  constructor(private readonly appConfig: AppConfig) {}
+  constructor(
+    private readonly appConfig: AppConfig,
+    private readonly mealsBucketGateway: MealsBucketGateway,
+  ) {}
 
   async execute({
     accountId,
@@ -26,12 +30,14 @@ export class ListMealsByDayQuery {
         '#icon': 'icon',
         '#foods': 'foods',
         '#createdAt': 'createdAt',
+        '#inputFileKey': 'inputFileKey',
       },
       ExpressionAttributeValues: {
         ':GSI1PK': MealItem.getGSI1PK({ accountId, date }),
         ':status': Meal.Status.SUCCESS,
       },
-      ProjectionExpression: '#GSI1PK, #id, #name, #icon, #foods, #createdAt',
+      ProjectionExpression:
+        '#GSI1PK, #id, #name, #icon, #foods, #createdAt, #inputFileKey',
       FilterExpression: '#status = :status',
     });
 
@@ -44,6 +50,9 @@ export class ListMealsByDayQuery {
       id: meal.id,
       createdAt: new Date(meal.createdAt),
       name: meal.name,
+      inputFileUrl: this.mealsBucketGateway.getFileUrl({
+        fileKey: meal.inputFileKey,
+      }),
     }));
 
     return { meals };
@@ -62,6 +71,7 @@ export namespace ListMealsByDayQuery {
 
   export type MealItemType = {
     id: string;
+    inputFileUrl: string;
     name?: string;
     icon?: string;
     foods?: Meal.Food[];

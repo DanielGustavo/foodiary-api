@@ -57,6 +57,12 @@ export class MealsBucketGateway {
 
     return `${accountId}/${filename}`;
   }
+
+  getFileUrl({
+    fileKey,
+  }: MealsBucketGateway.GenerateFileUrl['Input']): MealsBucketGateway.GenerateFileUrl['Output'] {
+    return `https://${this.appConfig.cdns.mealsCDN}/${fileKey}`;
+  }
 }
 
 export namespace MealsBucketGateway {
@@ -80,6 +86,14 @@ export namespace MealsBucketGateway {
     Input: {
       accountId: string;
       inputType: Meal.InputType;
+    };
+
+    Output: string;
+  };
+
+  export type GenerateFileUrl = {
+    Input: {
+      fileKey: string;
     };
 
     Output: string;

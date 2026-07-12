@@ -22,6 +22,10 @@ export class AppConfig {
       mealsBucket: env.MEALS_BUCKET,
     },
   };
+
+  readonly cdns: AppConfig.CDNs = {
+    mealsCDN: env.MEALS_CDN,
+  };
 }
 
 export namespace AppConfig {
@@ -42,5 +46,9 @@ export namespace AppConfig {
     s3: {
       mealsBucket: EnvSchema['MEALS_BUCKET'];
     };
+  };
+
+  export type CDNs = {
+    mealsCDN: EnvSchema['MEALS_CDN'];
   };
 }
