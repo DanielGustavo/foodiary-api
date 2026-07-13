@@ -26,6 +26,12 @@ export class AppConfig {
   readonly cdns: AppConfig.CDNs = {
     mealsCDN: env.MEALS_CDN,
   };
+
+  readonly queues: AppConfig.Queues = {
+    sqs: {
+      mealsQueueUrl: env.MEALS_QUEUE_URL,
+    },
+  };
 }
 
 export namespace AppConfig {
@@ -50,5 +56,11 @@ export namespace AppConfig {
 
   export type CDNs = {
     mealsCDN: EnvSchema['MEALS_CDN'];
+  };
+
+  export type Queues = {
+    sqs: {
+      mealsQueueUrl: EnvSchema['MEALS_QUEUE_URL'];
+    };
   };
 }

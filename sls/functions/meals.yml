@@ -33,3 +33,9 @@ onMealFileUploaded:
         event: s3:ObjectCreated:*
         existing: true
         forceDeploy: true
+
+proccessMeal:
+  handler: src/main/functions/meals/proccessMeal.handler
+  events:
+    - sqs:
+        arn: !GetAtt MealsQueue.Arn

@@ -43,3 +43,5 @@ resources:
   - ${file(./sls/resources/mainTable.yml)}
   - ${file(./sls/resources/mealsBucket.yml)}
   - ${file(./sls/resources/mealsBucketCDN.yml)}
+  - ${file(./sls/resources/mealsQueue.yml)}
+  - ${file(./sls/resources/DLQAlarmsTopic.yml)}

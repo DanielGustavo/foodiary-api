@@ -1,11 +1,15 @@
 import { Meal } from '@application/entities/Meal';
 import { ResourceNotFound } from '@application/errors/application/ResourceNotFound';
 import { MealRepository } from '@infra/database/dynamodb/repositories/MealRepository';
+import { MealsQueueGateway } from '@infra/gateways/MealsQueueGateway';
 import { Injectable } from '@kernel/decorators/Injectable';
 
 @Injectable()
 export class OnMealUploadedUseCase {
-  constructor(private readonly mealRepository: MealRepository) {}
+  constructor(
+    private readonly mealRepository: MealRepository,
+    private readonly mealsQueueGateway: MealsQueueGateway,
+  ) {}
 
   async execute({
     mealId,
@@ -23,6 +27,7 @@ export class OnMealUploadedUseCase {
     meal.status = Meal.Status.QUEUED;
 
     await this.mealRepository.save(meal);
+    await this.mealsQueueGateway.publish({ accountId, mealId });
   }
 }
 
