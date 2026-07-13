@@ -53,37 +53,11 @@ src/
 
 ### Fluxo: Cadastro (Sign Up)
 
-```
-Usuário → POST /auth/signup → API Gateway → Lambda (signup)
-                                                 ├─→ DynamoDB (Account/Profile/Goal)
-                                                 └─→ Cognito ─(trigger)→ PreSignUp (auto-confirma e-mail)
-Usuário ← { accessToken, refreshToken } ←────────┘
-```
+![System Design - Sign Up](docs/diagrams/sd-signup.png)
 
 ### Fluxo: Criação e processamento de uma refeição (IA)
 
-```
-Usuário → POST /meals → Lambda (createMeal) → DynamoDB (status: UPLOADING)
-                                             └→ S3 (presigned POST)
-Usuário ← { mealId, uploadSignature } ←──────┘
-
-Usuário → PUT (upload direto pro S3 com o presigned POST)
-                     │
-                     ▼ (S3:ObjectCreated)
-           Lambda (onMealFileUploaded) → DynamoDB (status: QUEUED) → SQS (meals-queue)
-                     │
-                     ▼
-           Lambda (processMeal) → status: PROCESSING
-                     │
-                     ▼
-           Gemini AI (analisa foto/áudio) → nome, ícone e macros da refeição
-                     │
-                     ▼
-           DynamoDB (status: SUCCESS | FAILED após 2 tentativas)
-                     │
-                     ▼ (em caso de falha nas retentativas)
-           SQS DLQ → CloudWatch Alarm → SNS → e-mail de alerta
-```
+![System Design - Create Meal](docs/diagrams/sd-createMeal.png)
 
 ---
 
