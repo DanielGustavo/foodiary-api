@@ -1,7 +1,7 @@
 org: gusdev
 app: foodiary
 
-service: foodiary-back
+service: foodiary-back-v1
 
 provider:
   name: aws

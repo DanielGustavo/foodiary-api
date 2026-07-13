@@ -30,8 +30,10 @@
     "@aws-sdk/client-sqs": "^3.1085.0",
     "@aws-sdk/lib-dynamodb": "^3.1080.0",
     "@aws-sdk/s3-presigned-post": "^3.1085.0",
+    "@google/genai": "^2.11.0",
     "ksuid": "^3.0.0",
     "reflect-metadata": "^0.2.2",
+    "ts-dedent": "^2.3.0",
     "zod": "^4.4.1"
   }
 }

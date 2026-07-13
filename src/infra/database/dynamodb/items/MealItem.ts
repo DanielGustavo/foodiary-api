@@ -83,6 +83,7 @@ export namespace MealItem {
     name: string;
     icon: string;
     foods: Meal.Food[];
+    attempts: number;
     createdAt: string;
   };
 

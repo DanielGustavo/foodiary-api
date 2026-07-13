@@ -15,6 +15,8 @@ export class Meal {
 
   public icon: string;
 
+  public attempts: number;
+
   public foods: Meal.Food[];
 
   readonly createdAt: Date;
@@ -28,6 +30,7 @@ export class Meal {
     this.name = params.name ?? '';
     this.icon = params.icon ?? '';
     this.foods = params.foods ?? [];
+    this.attempts = params.attempts ?? 0;
     this.createdAt = params.createdAt ?? new Date();
   }
 }
@@ -42,13 +45,17 @@ export namespace Meal {
     name?: string;
     icon?: string;
     foods?: Food[];
+    attempts?: number;
     createdAt?: Date;
   };
 
   export type Food = {
     name: string;
-    unit: string;
-    quantity: number;
+    quantity: string;
+    calories: number;
+    proteins: number;
+    carbohydrates: number;
+    fats: number;
   };
 
   export enum Status {

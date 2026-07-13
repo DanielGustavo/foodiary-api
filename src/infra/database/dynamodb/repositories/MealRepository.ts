@@ -61,18 +61,20 @@ export class MealRepository {
       },
       ReturnValues: 'NONE',
       UpdateExpression:
-        'SET #status = :status, #name = :name, #icon = :icon, #foods = :foods',
+        'SET #status = :status, #name = :name, #icon = :icon, #foods = :foods, #attempts = :attempts',
       ExpressionAttributeNames: {
         '#status': 'status',
         '#name': 'name',
         '#icon': 'icon',
         '#foods': 'foods',
+        '#attempts': 'attempts',
       },
       ExpressionAttributeValues: {
         ':status': mealItem.status,
         ':name': mealItem.name,
         ':icon': mealItem.icon,
         ':foods': mealItem.foods,
+        ':attempts': mealItem.attempts,
       },
     });
 

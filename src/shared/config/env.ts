@@ -11,6 +11,8 @@ const envSchema = z.object({
   MEALS_CDN: z.string().min(1),
 
   MEALS_QUEUE_URL: z.string().min(1),
+
+  GEMINI_API_KEY: z.string().min(1),
 });
 
 export const env = z.parse(envSchema, process.env);

@@ -32,6 +32,12 @@ export class AppConfig {
       mealsQueueUrl: env.MEALS_QUEUE_URL,
     },
   };
+
+  readonly ai: AppConfig.AI = {
+    gemini: {
+      apiKey: env.GEMINI_API_KEY,
+    },
+  };
 }
 
 export namespace AppConfig {
@@ -61,6 +67,12 @@ export namespace AppConfig {
   export type Queues = {
     sqs: {
       mealsQueueUrl: EnvSchema['MEALS_QUEUE_URL'];
+    };
+  };
+
+  export type AI = {
+    gemini: {
+      apiKey: EnvSchema['GEMINI_API_KEY'];
     };
   };
 }
