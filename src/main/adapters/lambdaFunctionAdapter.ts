@@ -10,10 +10,16 @@ import { lambdaErrorResponse } from '@main/utils/lambdaErrorResponse';
 import { Controller } from '@application/contracts/Controller';
 import { HTTPError } from '@application/errors/HTTPError';
 import { ErrorCode } from '@application/errors/ErrorCode';
+import { Constructor } from '@shared/types/Constructor';
+import { Registry } from '@kernel/di/Registry';
 
 type Event = APIGatewayProxyEventV2 | APIGatewayProxyEventV2WithJWTAuthorizer;
 
-export function lambdaFunctionAdapater(controller: Controller) {
+export function lambdaFunctionAdapater(
+  controllerImpl: Constructor<Controller>,
+) {
+  const controller = Registry.getInstance().resolve(controllerImpl);
+
   return async (event: Event) => {
     try {
       const params = event.pathParameters ?? {};

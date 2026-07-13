@@ -1,10 +1,14 @@
 import { S3Handler } from 'aws-lambda';
 
 import { FileEventHandler } from '@application/contracts/FileEventHandler';
+import { Constructor } from '@shared/types/Constructor';
+import { Registry } from '@kernel/di/Registry';
 
 export function lambdaS3Adapater(
-  fileEventHandler: FileEventHandler,
+  fileEventHandlerImpl: Constructor<FileEventHandler>,
 ): S3Handler {
+  const fileEventHandler = Registry.getInstance().resolve(fileEventHandlerImpl);
+
   return async (event) => {
     const promises = await Promise.allSettled(
       event.Records.map((record) =>

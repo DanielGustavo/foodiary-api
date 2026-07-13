@@ -1,8 +1,6 @@
 import 'reflect-metadata';
 
 import { MealsQueueConsumer } from '@application/queues/MealsQueueConsumer';
-import { Registry } from '@kernel/di/Registry';
 import { lambdaSQSAdapter } from '@main/adapters/lambdaSQSAdapter';
 
-const queueHandler = Registry.getInstance().resolve(MealsQueueConsumer);
-export const handler = lambdaSQSAdapter(queueHandler);
+export const handler = lambdaSQSAdapter(MealsQueueConsumer);
